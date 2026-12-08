@@ -1,0 +1,14 @@
+{
+  "name": "diablo4-local-lexicon-prototype",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.js",
+    "test:install": "node tests/read-install.mjs"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "^6.2.8",
+    "linkedom": "^0.18.15"
+  }
+}

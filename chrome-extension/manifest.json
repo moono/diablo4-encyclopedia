@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "디아블로 IV · 내 PC 용어 추출기",
+  "description": "로컬 게임의 한국어 사전으로 Maxroll 기술·아이템·툴팁을 대조하고, 원문과 번역의 수치·단위를 검토합니다.",
+  "version": "0.3.8",
+  "permissions": [
+    "unlimitedStorage",
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_title": "디아블로 IV 한국어 용어",
+    "default_popup": "popup.html"
+  },
+  "options_ui": {
+    "page": "index.html",
+    "open_in_tab": true
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'; connect-src 'none'; worker-src 'self'"
+  },
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA0oJLS/Tp4ZdzimDhrrmPVvS7M3qH1vUYfB/JpC9gd2NIfmFB6v+HiHgjsIxGkkog/RG1JzYegdW63qq9/7bjwAV9c89bU3pczjcSrwhgr2fl64jpTcrsUOa7mM1rGIeoKTkKDeyP2JPSZmB82hmAgdLUKy6HDwTwp+fiAGn06tvX3szdQqcx4f8N5+ffDfcYwPqqeuJ3T9P/S5oQEq+lOemp/4zrLLTazyAHwol0Rhg9gfvIc1loZM/+HDrcWV6Not9qaz6w1/ckTz7scc+b0yMXVn5TEtpmkxltb4LSdReAUv0W0pUlcyZm59x0sYqnrLt61kafQQSHJkJu26Eh4QIDAQAB"
+}

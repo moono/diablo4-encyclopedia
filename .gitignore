@@ -1,0 +1,18 @@
+# Only the current extension and repository documentation belong at the root.
+/*
+!/.gitignore
+!/README.md
+!/chrome-extension/
+
+# Local development data and generated packages are never published via Git.
+/chrome-extension/.test-profile/
+/chrome-extension/test-results/
+/chrome-extension/node_modules/
+/chrome-extension/.npm-cache/
+/chrome-extension/releases/
+/chrome-extension/unpacked/
+*.log
+*.pem
+*.key
+*.crx
+*.zip
