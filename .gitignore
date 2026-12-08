@@ -11,6 +11,8 @@
 /chrome-extension/.npm-cache/
 /chrome-extension/releases/
 /chrome-extension/unpacked/
+/chrome-extension/private-userscript/
+*.user.js
 *.log
 *.pem
 *.key

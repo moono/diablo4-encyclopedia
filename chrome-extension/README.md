@@ -97,6 +97,41 @@ node scripts/build.mjs
 
 CASC/BLTE/TVFS/CoreTOC 파서는 MIT 라이선스 [WiseOwl.Casc](https://github.com/WiseOwlSoftware/WiseOwl.Casc)의 커밋 `bb6f084a6f5480b91197f8cc8ad3c022dbf4f821`을 참고·이식했습니다. [THIRD-PARTY-NOTICES.txt](THIRD-PARTY-NOTICES.txt)에 고지를 유지합니다. 파서 코드의 라이선스가 게임 콘텐츠 재배포 허락을 의미하지는 않습니다.
 
+## iPhone 및 iPad 개인용 Userscripts
+
+기존 Chrome 확장 0.3.8은 그대로 유지합니다. iPhone/iPad에는 App Store의 [Userscripts](https://apps.apple.com/kr/app/userscripts/id1463298887)를 설치하고, PC에서 생성한 개인용 `maxroll-d4-ko.user.js`를 넣어 실행합니다. 설치 후 실행에는 별도 Safari 앱 배포, 상시 PC·서버, GitHub 인증, API 키가 필요 없습니다. 비공개 배포 파일을 내려받을 때만 GitHub 로그인이 필요합니다. **2026-12-08 사용자가 iPhone에서 정상 동작을 확인했습니다.** 실제 iPad 첫 실행은 아직 확인하지 않았습니다.
+
+이번 스크립트 0.1.0은 **이름만** 치환합니다. 본문 안 게임 이름, 장비·룬·문장·영물·Rotation·용병 이름과 빌드 목록 제목을 기존 대응 규칙으로 처리합니다. 툴팁도 이름만 바꾸며 상세 설명·수치·일반 본문은 유지합니다. 그림·아이콘·링크와 원래 사이트의 터치 동작을 유지하고 별도 툴팁을 만들지 않습니다. 사전에 없는 별칭·모호한 이름은 남깁니다.
+
+게임 설치 PC에서 다음 명령으로 만듭니다. Node와 개발 의존성은 생성 PC에만 필요합니다.
+
+```powershell
+cd E:\git-repos\diablo4-encyclopedia\chrome-extension
+npm ci --ignore-scripts
+npm run build:userscript -- --game "C:\Program Files (x86)\Diablo IV"
+```
+
+또는 Chrome 확장의 **JSON 백업** 파일에서 생성할 수 있습니다. 양언어 전체 사전이 필요하며 백업의 SHA-256을 검증합니다. 여러 게임 빌드가 있으면 가장 높은 버전의 한 빌드만 사용합니다.
+
+```powershell
+npm run build:userscript -- --input "C:\path\d4-lexicon-backup.json"
+node tests/check-userscript.mjs
+```
+
+출력은 Git에서 제외된 `private-userscript/` 폴더에 저장됩니다.
+
+- `maxroll-d4-ko.user.js`: iPhone/iPad로 옮길 개인용 파일. 이름·분류·ID·내부 이름을 포함하고 상세 설명·이미지는 포함하지 않습니다.
+- `INSTALL-ko.txt`: [iPhone·iPad 설치·갱신 안내 원본](userscript/INSTALL-ko.txt)의 복사본.
+- `build-info.json`: 게임 버전, 항목 수, 파일 크기와 SHA-256. `ipadTested: false`는 iPad의 실제 기기 검증 전 상태이며 iPhone 확인 기록과 별개입니다.
+
+iPhone/iPad의 Userscripts 저장 폴더에 파일을 복사하고 Safari에서 확장과 Maxroll 접근을 허용하세요. **파일을 추가하거나 교체한 뒤 Userscripts 팝업을 열어 목록 로드를 기다리고, Maxroll을 새로고침해야 합니다.** 화면 왼쪽 아래 `한국어 · N곳`에서 적용 수, 원문 보기, 다시 확인 기능을 사용할 수 있습니다. `https://maxroll.gg/d4/*`와 `www` 주소에서 자동 실행하며 다른 사이트에는 적용하지 않습니다. [Userscripts 공식 안내](https://github.com/quoid/userscripts#usage)
+
+게임 패치 후 같은 생성 명령을 실행하고 기기의 파일을 교체합니다. 코드와 사전이 파일 하나에 들어 있으므로 실행할 때 별도 다운로드는 없습니다. 생성 파일은 이 공개 코드 저장소와 공개 Release에서 제외합니다. 개인용 파일과 ZIP은 사용자의 승인을 받아 별도 비공개 저장소의 Release로 배포했으며 수동으로 내려받아 교체합니다. 자동 동기화는 하지 않습니다. 이 생성기는 게임 설치본을 읽기만 하고 Chrome 캐시를 변경하지 않습니다.
+
+2026-12-08 검사: 빌드 `3.3.0.74415`에서 기본 이름 15,951개·용병 4명·강화 이름 1,620개·직업 문자열 16개를 포함한 약 1.44 MiB 파일을 생성했습니다. 기존 123개와 Userscripts 10개의 자동 검사를 통과했습니다. 실제 생성 파일과 제공받은 HTML 구조를 대조한 검사에서는 이름 13곳을 치환하고 미디어 20개·링크 3개·본문·설명·수치를 보존했으며 원문 복원을 확인했습니다. 이는 실제 iPad 화면·터치·Safari 재시작 검증을 대신하지 않습니다.
+
+같은 날 사용자가 비공개 배포 파일을 iPhone에 설치해 정상 동작을 확인했습니다. 기기 모델·iOS 버전·개별 화면별 결과와 Safari 재시작 후 동작은 별도로 보고받지 않았으므로 검증 범위에 포함하지 않습니다. iPad 동작은 추후 확인합니다.
+
 ## Wowhead 연동 검토 기록 — 2026-12-08
 
 **종료된 실험의 설명입니다.** 사용자의 요청에 따라 Wowhead 실험 코드·빌드 스크립트·전용 테스트·생성물·로컬 실험 자료와 `codex/wowhead-provider-validation` 브랜치를 폐기합니다. 실험 커밋은 `main`에 병합하지 않으며, 기존 로컬 게임 사전 확장 0.3.8을 유지합니다. 아래 내용은 현재 사용할 수 있는 기능의 안내가 아닙니다.
@@ -130,6 +165,6 @@ Wowhead 응답은 이미 렌더링된 툴팁이어서 클라이언트 원문의 
 
 [Wowhead 공식 외부 툴팁 안내](https://www.wowhead.com/diablo-4/news/wowhead-now-has-third-party-external-tooltip-support-for-diablo-4-333336)는 사이트·확장의 툴팁 표시를 지원하지만, 이번 검토에서는 전체 사전 수집·장기 캐시·재배포의 허용 범위를 확인하지 못했습니다. [ZAM 서비스 약관](https://corp.fanbyte.com/legal/terms)의 데이터 수집·다운로드 조건도 별도 검토 대상입니다. JSON 응답을 받을 수 있다는 사실을 안정성이 보장된 공개 API 계약이나 콘텐츠 이용 허락으로 해석하지 않습니다.
 
-현재는 기존 로컬 게임 데이터 추출·JSON 백업/복원 방식을 유지합니다. 관리자 PC에서 추출한 JSON을 비공개 GitHub에 올리고 개인 기기가 수동으로 갱신하는 구조는 검토만 했으며, 저장소 비공개 전환과 GitHub 인증·동기화는 구현하지 않았습니다. 비공개 전환이 게임 데이터 이용 허락을 새로 부여하는 것은 아닙니다. **iPad/Safari 확장 작업은 보류합니다.**
+현재는 기존 로컬 게임 데이터 추출·JSON 백업/복원 방식을 유지합니다. 관리자 PC에서 추출한 JSON을 비공개 GitHub에 올리고 개인 기기가 수동으로 갱신하는 구조는 검토만 했으며, 저장소 비공개 전환과 GitHub 인증·동기화는 구현하지 않았습니다. 비공개 전환이 게임 데이터 이용 허락을 새로 부여하는 것은 아닙니다. **직접 배포하는 iPad/Safari 앱 개발은 보류합니다.** 기존 Userscripts 앱을 이용하는 개인용 이름 치환은 위 별도 항목을 참고하세요.
 
 Chrome에 이전의 **디아블로 IV · Wowhead 검증용**이 설치되어 있다면 확장 관리 화면에서 해당 실험 확장을 제거할 수 있습니다. **디아블로 IV · 내 PC 용어 추출기**와 기존 게임 캐시는 그대로 사용합니다.
